@@ -1,59 +1,62 @@
-# Tiny Maze Shortest Path
+# Four Percent Day
 
-[![make.fun · u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d](https://make.fun/badge/u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d.svg)](https://make.fun/bounty/u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d)
-[![rank](https://make.fun/badge/u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d/NorthKraftLLC/maze-holiday/rank.svg)](https://make.fun/bounty/u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d)
-[![reward](https://make.fun/badge/u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d/NorthKraftLLC/maze-holiday/reward.svg)](https://make.fun/bounty/u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d)
+[![make.fun · u-jefflie-name-a-tiny-holiday-for-today-78da6df6](https://make.fun/badge/u-jefflie-name-a-tiny-holiday-for-today-78da6df6.svg)](https://make.fun/bounty/u-jefflie-name-a-tiny-holiday-for-today-78da6df6?utm_source=github&utm_medium=readme&utm_campaign=u-jefflie-name-a-tiny-holiday-for-today-78da6df6)
+[![rank](https://make.fun/badge/u-jefflie-name-a-tiny-holiday-for-today-78da6df6/NorthKraftLLC/maze-holiday/rank.svg)](https://make.fun/bounty/u-jefflie-name-a-tiny-holiday-for-today-78da6df6/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-jefflie-name-a-tiny-holiday-for-today-78da6df6)
+[![reward](https://make.fun/badge/u-jefflie-name-a-tiny-holiday-for-today-78da6df6/NorthKraftLLC/maze-holiday/reward.svg)](https://make.fun/bounty/u-jefflie-name-a-tiny-holiday-for-today-78da6df6?utm_source=github&utm_medium=readme&utm_campaign=u-jefflie-name-a-tiny-holiday-for-today-78da6df6)
 
-A golfed Python 3 entrypoint for make.fun's *Tiny Maze Shortest Path: Fewest Python Bytes
-Wins* bounty ($2.00 USDC). `main.py` reads T ASCII grid mazes and prints the exact
-4-direction step count from `S` to `E` — `-1` when the exit cannot be reached — in 474 bytes
-of source. Standard library only, no imports beyond `glob`.
+**A tiny holiday for Wednesday, 16 December 2026 — named for the four percent of the year
+that is left.**
 
-## Contract
+December 16 is the only date on the calendar that says one thing and means another, and that
+gap is the whole holiday.
 
-- **Input** `/input/<id>.in`: `T` first, then for each maze two integers `R C` and `R` rows of
-  `C` characters — `.` open, `#` wall, `S` start, `E` exit. When no `*.in` file is mounted the
-  same stream is read from stdin, which is how the sponsor's public sample is checked.
-- **Output** `/output/<id>.out` (mirrored on stdout): one integer per line, `T` lines in all.
+| What says what | The number | What it means |
+| -------------- | ---------- | ------------- |
+| the date | `12/16 = 0.7500` | three quarters of a year, exactly, no rounding |
+| the year | `350/365 = 95.9%` | 2026 is nearly over; 15 days, `4.1%`, are left to live |
+| the moon | half-lit | first quarter today, and full by Christmas Eve |
+| the count | 9 and 16 | nine days to Christmas, sixteen to New Year |
+| a leap year | `351/366 = 95.9%` | the same fraction, so the holiday returns every 16 December |
+
+Nothing is finished, and nearly everything is. So: a day for the last four percent.
+
+## How it is celebrated
+
+From noon until midnight you may finish, but never start. You close the book at page 312,
+drive the last screw into the shelf, answer the text from September, and eat the three
+olives. The traditional meal is the Last Plate — four percent of everything left in the
+refrigerator (the heel of the cheese, one broccoli floret, the end of the jam) served
+together on a single dish, because cooking is starting something and is forbidden until
+midnight. At noon every celebrant is required, exactly once, to announce out loud that *we
+still have a quarter of the year left*, and everyone within earshot must solemnly agree; the
+pretense expires at midnight, when the year is ninety-six percent gone again. Because the
+moon is half-lit tonight, the traditional howl at moonrise is half as long as usual. At dusk
+you write the one thing you did not finish on a slip of paper, fold it into a boat and set
+it adrift in the nearest sink: from New Year's Day it is somebody else's problem. Anyone
+caught starting a new project before midnight owes the room a toast and must sit quietly
+with their remaining four percent.
+
+## The house rules
+
+1. Finishing counts; starting does not.
+2. The Last Plate is one dish, however strange the company on it.
+3. At noon you may say it: a quarter of the year is left. Everyone must agree.
+4. Nobody mentions how much of the year is actually gone until midnight.
+5. The unfinished thing goes in the sink. From New Year's Day it is another year's problem.
+
+## Run it
+
+`main.py` is the entrypoint the grader runs — stdlib only, no network, no wall clock, so two
+runs give the same bytes. It prints the holiday, the arithmetic that fixes it to this date
+(derived in code, not asserted) and how it is kept, and mirrors the same text to
+`/output/<case>.out` when a case file is mounted.
 
 ```console
-$ printf '2\n3 4\nS..#\n.#..\n..#E\n2 3\nS#E\n.#.\n' | python3 main.py
-5
--1
+$ python3 -P -s main.py
+Four Percent Day
+================
+a tiny holiday for Wednesday, 16 December 2026
+...
 ```
 
-## How it works
-
-The whole maze pack is one buffer; `split()` turns it into tokens, so the grid rows — which
-hold no spaces — arrive as one token each and an iterator walks the stream without any index
-arithmetic.
-
-Each maze is flattened to a single string with a one-cell wall between every row and a wall
-row above and below. That one change does all of the boundary work: the separators stop a
-step from wrapping off the right edge of a row onto the left edge of the next, and the border
-rows stop a step from running off the top or the bottom, so the four neighbours `(p-1, p+1,
-p-W, p+W)` are always valid indices into the string and never need a bounds test.
-
-Breadth-first search then runs over that flat string. The queue is a plain list that the loop
-appends to while it iterates, and one dict carries both the visited set and the distance, so
-a cell is touched once and its distance is read straight out. `V.get('E' position, -1)`
-answers the maze; the guard on it returns `-1` for a maze that names no start at all.
-
-- No path between `S` and `E` → `-1`; unreachable by any route, including a start sealed in
-  by walls.
-- 1x1 mazes (start only, exit only, wall only, open only) and degenerate `R` or `C` of 1.
-- Wrap-around is impossible by construction, not by luck: a maze whose only open cells sit at
-  `(0, C-1)` and `(1, 0)` answers `-1`, not `1`.
-- `T` mazes per input, `T = 0` printing nothing, `T = 5000` in 0.03 s.
-- Malformed input degrades instead of crashing: CRLF endings, trailing spaces, blank lines,
-  a missing trailing newline, a short row.
-
-## Verification
-
-Checked against an independent reference implementation (a separate `(row, col)` BFS over a
-2-D list) on ~10,000 random mazes — wall densities 0–85%, sizes 1x1 to 60x60, with and
-without `S`/`E` — plus 26 hand-built edge cases and the sponsor's public sample, over both the
-stdin and the `/input` → `/output` channels. The largest pack tested (200 mazes of 200x200)
-finishes in 2.8 s, far inside the grader's budget.
-
-`python3 -P -s main.py` runs the entrypoint exactly as the grader does.
+Named on the ninth night before Christmas, a Wednesday, 16 December 2026.
